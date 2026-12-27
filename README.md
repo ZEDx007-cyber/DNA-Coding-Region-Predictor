@@ -21,7 +21,7 @@ streamlit run web_app.py
 
 Then open the local address Streamlit prints, usually `http://localhost:8501`. The web app starts with a demo model, so you can try predictions immediately and upload your own labelled FASTA when ready.
 
-**Copyright © 2026 Ishan Kundu. All rights reserved.** See [LICENSE](./LICENSE).
+**Open source under the MIT License** — use it, learn from it, build on it. See [LICENSE](./LICENSE).
 
 ## Features
 
@@ -128,13 +128,11 @@ virtual environments, and encrypted files from Git.
 python -m unittest -v
 ```
 
-## License and ownership
+## License
 
-The original source code and documentation are proprietary and all rights are
-reserved by Ishan Kundu. No reuse, redistribution, or derivative-work
-permission is granted by this repository. Third-party dependencies and the
-NCBI-derived reference data retain their own applicable terms; see
-[LICENSE](./LICENSE) and [data/README.md](./data/README.md).
+MIT — free to use, copy, modify, and share, with attribution. See
+[LICENSE](./LICENSE). Third-party dependencies and the NCBI-derived reference
+data retain their own applicable terms; see [data/README.md](./data/README.md).
 
 ## Feedback and ideas
 
