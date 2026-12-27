@@ -1,9 +1,25 @@
-# DNA Studio
+# DNA Coding Region Predictor
 
-DNA Studio is a small educational app for searching public nucleotide records,
-training a coding/noncoding baseline from labeled FASTA, and predicting
-sequence labels. It includes a Windows desktop interface, a browser interface,
-and a command-line workflow.
+**Search public DNA records, train a coding vs. non-coding classifier from your own labelled FASTA, and predict sequence labels — in one small educational app.**
+
+Built by [Ishan Kundu](https://github.com/ZEDx007-cyber), a B.Tech Biotechnology + BCA student working where biology meets computing. Made for students and beginners who want to see a complete bioinformatics workflow — data retrieval, feature extraction, model training, and prediction — without a heavy setup.
+
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-web%20UI-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-logistic%20regression-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+
+## Quick start
+
+```bash
+git clone https://github.com/ZEDx007-cyber/DNA-Coding-Region-Predictor.git
+cd DNA-Coding-Region-Predictor
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1   |   macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run web_app.py
+```
+
+Then open the local address Streamlit prints, usually `http://localhost:8501`. The web app starts with a demo model, so you can try predictions immediately and upload your own labelled FASTA when ready.
 
 **Copyright © 2026 Ishan Kundu. All rights reserved.** See [LICENSE](./LICENSE).
 
@@ -119,3 +135,14 @@ reserved by Ishan Kundu. No reuse, redistribution, or derivative-work
 permission is granted by this repository. Third-party dependencies and the
 NCBI-derived reference data retain their own applicable terms; see
 [LICENSE](./LICENSE) and [data/README.md](./data/README.md).
+
+## Feedback and ideas
+
+Found a bug, or have an idea for a feature (more organisms, better features, a hosted demo)? Open an issue — student feedback is especially welcome. If this project helped you learn something, a ⭐ helps other students find it.
+
+## Roadmap
+
+- [ ] Hosted live demo so anyone can try it without installing
+- [ ] Screenshot / short demo GIF in this README
+- [ ] More example datasets beyond the lambda phage sample
+- [ ] Compare models (random forest, k-mer features) against the logistic baseline
