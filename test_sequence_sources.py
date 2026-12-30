@@ -84,6 +84,17 @@ class SequenceSourceTests(unittest.TestCase):
             read_url.call_args.kwargs["max_bytes"], MAX_RECORD_DOWNLOAD_BYTES
         )
 
+    @patch("sequence_sources._read_url")
+    def test_ena_download_url_encodes_accession(self, read_url):
+        read_url.return_value = ">example\nATGC\n"
+
+        download_fasta(SequenceHit("ena", "AB 123/1?x", "Example"))
+
+        self.assertEqual(
+            read_url.call_args.args[0],
+            "https://www.ebi.ac.uk/ena/browser/api/fasta/AB%20123%2F1%3Fx",
+        )
+
     @patch("sequence_sources.urlopen")
     def test_read_url_rejects_responses_over_the_configured_limit(self, urlopen_mock):
         urlopen_mock.return_value = io.BytesIO(b"too large")
