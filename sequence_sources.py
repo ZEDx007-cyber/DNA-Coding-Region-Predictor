@@ -8,7 +8,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 
@@ -164,8 +164,9 @@ def download_fasta(hit: SequenceHit, email: str = "") -> str:
             f"{NCBI_EUTILS}/efetch.fcgi", params, max_bytes=MAX_RECORD_DOWNLOAD_BYTES
         )
     elif hit.source == "ena":
+        accession = quote(hit.accession.strip(), safe="")
         fasta = _read_url(
-            f"{ENA_BROWSER}/fasta/{hit.accession}", {}, max_bytes=MAX_RECORD_DOWNLOAD_BYTES
+            f"{ENA_BROWSER}/fasta/{accession}", {}, max_bytes=MAX_RECORD_DOWNLOAD_BYTES
         )
     else:
         raise ValueError(f"Unsupported sequence archive: {hit.source}")
